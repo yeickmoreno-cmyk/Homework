@@ -1,0 +1,45 @@
+<div class="pagina">
+  <section class="glass panel">
+    <h1>Tareas</h1>
+    <p class="sub">{{ tareas().length }} en total · lista compartida en vivo</p>
+
+    <form class="nueva" (ngSubmit)="agregar()">
+      <input name="nueva" [(ngModel)]="nueva" placeholder="Nueva tarea…" autocomplete="off" required>
+      <button type="submit" class="btn-primary">Agregar</button>
+    </form>
+
+    @if (error()) { <div class="aviso error">{{ error() }}</div> }
+
+    <ul class="lista">
+      @for (t of tareas(); track t.id) {
+        <li>
+          <label [class.hecha]="t.completada">
+            <input type="checkbox" class="redondo" [checked]="t.completada"
+                   (change)="completar(t, $event)">
+            <span class="contenido">
+              <span class="titulo">{{ t.titulo }}</span>
+              <span class="autor">
+                <span class="mini">
+                  @if (avatarDe(t)) { <img [src]="avatarDe(t)" alt=""> } @else { {{ inicial(t) }} }
+                </span>
+                {{ nombreDe(t) }}
+                @if (esMia(t)) { <em class="tu">Tú</em> }
+              </span>
+            </span>
+          </label>
+          <button type="button" class="btn-danger" (click)="borrar(t)">Borrar</button>
+        </li>
+      } @empty {
+        <li class="vacio">No hay tareas todavía</li>
+      }
+    </ul>
+  </section>
+</div>
+
+@if (aviso()) {
+  <div class="toast" role="alert">
+    <span class="toast-icono">!</span>
+    <span class="toast-texto">{{ aviso() }}</span>
+    <button type="button" class="toast-cerrar" (click)="cerrarAviso()" aria-label="Cerrar">✕</button>
+  </div>
+}

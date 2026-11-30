@@ -1,0 +1,31 @@
+<div class="pagina">
+  <section class="glass panel">
+    <h1>Perfil</h1>
+    <p class="sub">Tu nombre y tu foto aparecen en las tareas que creas</p>
+
+    <div class="avatar">
+      @if (url()) { <img [src]="url()" alt="Avatar"> } @else { <span>👤</span> }
+    </div>
+
+    <h2 class="nombre-actual">{{ perfiles.mio()?.nombre || 'Sin nombre' }}</h2>
+    <p class="correo">{{ auth.session()?.user?.email }}</p>
+
+    <label class="btn-soft subir">
+      {{ subiendo() ? 'Subiendo…' : 'Elegir imagen' }}
+      <input type="file" accept="image/*" (change)="subir($event)" hidden>
+    </label>
+
+    <form class="nombre" (ngSubmit)="guardarNombre()">
+      <label class="field">
+        <span>Nombre (opcional)</span>
+        <input type="text" name="nombre" [(ngModel)]="nombre" placeholder="¿Cómo te llamas?" maxlength="40" autocomplete="name">
+      </label>
+      <button type="submit" class="btn-primary" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar nombre' }}
+      </button>
+    </form>
+
+    @if (error()) { <div class="aviso error">{{ error() }}</div> }
+    @if (ok()) { <div class="aviso ok">{{ ok() }}</div> }
+  </section>
+</div>

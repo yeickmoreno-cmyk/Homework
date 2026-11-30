@@ -1,0 +1,18 @@
+@if (auth.session()) {
+  <header class="barra glass">
+    <nav class="segmentos">
+      <a routerLink="/tareas" routerLinkActive="activo">Tareas</a>
+      <a routerLink="/perfil" routerLinkActive="activo">Perfil</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="yo" routerLink="/perfil">
+      <span class="foto">
+        @if (perfiles.mio()?.avatar_url) { <img [src]="perfiles.mio()?.avatar_url" alt=""> }
+        @else { {{ (perfiles.mio()?.nombre || auth.session()?.user?.email || '?').charAt(0).toUpperCase() }} }
+      </span>
+      <span class="user">{{ perfiles.mio()?.nombre || auth.session()?.user?.email }}</span>
+    </a>
+    <button type="button" class="btn-soft" (click)="salir()">Salir</button>
+  </header>
+}
+<router-outlet />
