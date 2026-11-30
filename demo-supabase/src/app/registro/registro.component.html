@@ -1,0 +1,30 @@
+<div class="auth-wrap">
+  <section class="glass auth-card">
+    <div class="app-icon verde">+</div>
+    <h1>Crear cuenta</h1>
+    <p class="sub">Solo te toma un momento</p>
+
+    <form (ngSubmit)="registrar()">
+      <label class="field">
+        <span>Correo</span>
+        <input type="email" name="email" [(ngModel)]="email" placeholder="tu@correo.com" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Contraseña</span>
+        <input type="password" name="clave" [(ngModel)]="clave" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+      </label>
+      <label class="field">
+        <span>Confirmar contraseña</span>
+        <input type="password" name="confirmar" [(ngModel)]="confirmar" placeholder="Repite la contraseña" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="btn-primary" [disabled]="cargando()">
+        {{ cargando() ? 'Creando…' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    @if (error()) { <div class="aviso error">{{ error() }}</div> }
+    @if (ok()) { <div class="aviso ok">{{ ok() }}</div> }
+
+    <p class="alt">¿Ya tienes cuenta? <a routerLink="/login">Iniciar sesión</a></p>
+  </section>
+</div>

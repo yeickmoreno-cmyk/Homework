@@ -1,0 +1,18 @@
+.barra {
+  position: sticky; top: .75rem; z-index: 10;
+  max-width: 640px; margin: .75rem auto 0; padding: .45rem .55rem;
+  display: flex; align-items: center; gap: .75rem; border-radius: 16px;
+}
+.segmentos { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(120,120,128,.16); }
+.segmentos a {
+  padding: .3rem .9rem; border-radius: 8px; font-size: .88rem; font-weight: 500;
+  color: var(--text); text-decoration: none; transition: background .15s;
+}
+.segmentos a.activo { background: var(--surface-solid); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.spacer { flex: 1; }
+.user { font-size: .8rem; color: var(--muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra button { padding: .35rem .8rem; font-size: .85rem; }
+@media (max-width: 520px) { .user { display: none; } }
+.yo { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--text); }
+.foto { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: .75rem; font-weight: 700; color: #fff; background: linear-gradient(145deg, #60a5fa, #6366f1); flex-shrink: 0; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }

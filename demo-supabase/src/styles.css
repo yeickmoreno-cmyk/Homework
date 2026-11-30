@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  --bg: #38616b;                 /* negro */
+  --surface: #0c1a2b;            /* azul muy oscuro */
+  --surface-solid: #12263d;      /* azul oscuro (barra, toast, selector) */
+  --text: #f1f5f9; --muted: #94a3b8;
+  --line: rgba(255,255,255,.10);
+  --field: #08121e;              /* campos y lista */
+  --accent: #3b82f6; --accent-text: #fff;   /* azul */
+  --green: #16a34a;                          /* verde */
+  --danger: #ef4444; --ok: #22c55e;
+  --radius: 16px;
+  --shadow: 0 1px 1px rgba(0,0,0,.3), 0 16px 50px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0; color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+}
+h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -.02em; margin: 0 0 .25rem; }
+p.sub { color: var(--muted); margin: 0 0 1.5rem; font-size: .95rem; }
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+/* Pantallas de acceso */
+.auth-wrap { min-height: calc(100vh - 4rem); display: grid; place-items: center; padding: 1rem; }
+.auth-card { width: 100%; max-width: 380px; padding: 2.25rem 2rem 1.75rem; text-align: center; }
+.auth-card form { text-align: left; }
+.app-icon {
+  width: 64px; height: 64px; margin: 0 auto 1.1rem; border-radius: 16px;
+  display: grid; place-items: center; font-size: 1.9rem; color: #fff;
+  background: #2563eb;
+  box-shadow: 0 6px 18px rgba(37,99,235,.35);
+}
+.app-icon.verde { background: var(--green); box-shadow: 0 6px 18px rgba(22,163,74,.35); }
+
+.field { display: block; margin-bottom: .7rem; }
+.field span { display: block; font-size: .78rem; color: var(--muted); margin: 0 0 .25rem .2rem; }
+input[type="email"], input[type="password"], input[type="text"], input[name="nueva"] {
+  width: 100%; padding: .7rem .85rem; font: inherit; color: var(--text);
+  background: var(--field); border: 1px solid var(--line); border-radius: 10px;
+  outline: none; transition: box-shadow .15s, border-color .15s;
+}
+input::placeholder { color: var(--muted); opacity: .7; }
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59,130,246,.22); }
+
+button {
+  font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 10px;
+  padding: .65rem 1rem; transition: transform .08s, filter .15s;
+}
+button:active { transform: scale(.98); }
+.btn-primary { width: 100%; background: var(--accent); color: var(--accent-text); margin-top: .5rem; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:disabled { opacity: .55; cursor: default; }
+.btn-soft { background: rgba(120,120,128,.16); color: var(--text); }
+.btn-soft:hover { background: rgba(120,120,128,.24); }
+.btn-danger { background: transparent; color: var(--danger); padding: .3rem .6rem; font-weight: 500; }
+.btn-danger:hover { background: rgba(229,72,77,.12); }
+
+.alt { margin: 1.25rem 0 0; font-size: .9rem; color: var(--muted); text-align: center; }
+.alt a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.alt a:hover { text-decoration: underline; }
+
+.aviso { margin: .9rem 0 0; padding: .6rem .8rem; border-radius: 10px; font-size: .85rem; text-align: left; }
+.aviso.error { background: rgba(229,72,77,.12); color: var(--danger); }
+.aviso.ok { background: rgba(47,158,107,.14); color: var(--ok); }
