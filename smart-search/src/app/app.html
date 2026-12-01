@@ -1,0 +1,91 @@
+<main class="shell">
+  <header class="top">
+    <h1>YJ Tech (Smart Search)</h1>
+    <p>Trie para encontrar por prefijo, Heap para los más populares.</p>
+  </header>
+
+  <section class="window">
+    <div class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        placeholder="Busca por prefijo: iph, mac, samsung…"
+        autocomplete="off"
+        aria-label="Buscar producto por prefijo"
+        [value]="query()"
+        (input)="onQuery($event)"
+      />
+    </div>
+
+    <div class="toolbar">
+      <span class="label">Mostrar los</span>
+      <div class="segmented" role="radiogroup" aria-label="Cantidad de resultados (K)">
+        @for (option of kOptions; track option) {
+          <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="k() === option"
+            [class.on]="k() === option"
+            (click)="setK(option)"
+          >{{ option }}</button>
+        }
+      </div>
+      <span class="label">más populares</span>
+    </div>
+
+    @if (result().results.length > 0) {
+      <ol class="results">
+        @for (item of result().results; track item.name; let i = $index) {
+          <li>
+            <button type="button" class="row" (click)="pick(item.name)">
+              <span class="rank">{{ i + 1 }}</span>
+              <span class="info">
+                <span class="name"><b>{{ matched(item.name) }}</b>{{ rest(item.name) }}</span>
+                <span class="bar"><i [style.width.%]="item.popularity"></i></span>
+              </span>
+              <span class="tag" [class.phone]="item.category === 'Celular'">{{ item.category }}</span>
+              <span class="score">{{ item.popularity }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    } @else {
+      <div class="empty">
+        <strong>Sin coincidencias para “{{ query() }}”</strong>
+        <span>Prueba con otro prefijo o agrega el producto en el panel de la derecha.</span>
+      </div>
+    }
+
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h2>Agregar producto</h2>
+      <label>
+        <span>Nombre</span>
+        <input type="text" placeholder="Ej. Galaxy Book 4" [value]="newName()" (input)="onNewName($event)" (keydown.enter)="add()" />
+      </label>
+      <div class="two">
+        <label>
+          <span>Popularidad (0–100)</span>
+          <input type="number" min="0" max="100" [value]="newPopularity()" (input)="onNewPopularity($event)" />
+        </label>
+        <label>
+          <span>Categoría</span>
+          <select [value]="newCategory()" (change)="onNewCategory($event)">
+            <option value="Laptop">Laptop</option>
+            <option value="Celular">Celular</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="primary" [disabled]="!canAdd()" (click)="add()">Agregar</button>
+      @if (lastAdded()) {
+        <p class="ok">Agregado: {{ lastAdded() }}</p>
+      }
+      <p class="count">Catálogo actual: <b>{{ total() }}</b> productos</p>
+    </section>
+  </aside>
+</main>
