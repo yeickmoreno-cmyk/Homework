@@ -1,0 +1,43 @@
+import { Product } from './product.model';
+
+export const SEED_PRODUCTS: Product[] = [
+  // Laptops
+  { name: 'MacBook Air M3', popularity: 97, category: 'Laptop' },
+  { name: 'MacBook Pro 14', popularity: 94, category: 'Laptop' },
+  { name: 'MacBook Pro 16', popularity: 88, category: 'Laptop' },
+  { name: 'Dell XPS 13', popularity: 86, category: 'Laptop' },
+  { name: 'Dell XPS 15', popularity: 82, category: 'Laptop' },
+  { name: 'Dell Inspiron 15', popularity: 64, category: 'Laptop' },
+  { name: 'Lenovo ThinkPad X1 Carbon', popularity: 85, category: 'Laptop' },
+  { name: 'Lenovo Legion 5', popularity: 80, category: 'Laptop' },
+  { name: 'Lenovo IdeaPad 3', popularity: 61, category: 'Laptop' },
+  { name: 'ASUS ROG Zephyrus G14', popularity: 89, category: 'Laptop' },
+  { name: 'ASUS Zenbook 14', popularity: 77, category: 'Laptop' },
+  { name: 'ASUS VivoBook 15', popularity: 58, category: 'Laptop' },
+  { name: 'HP Spectre x360', popularity: 79, category: 'Laptop' },
+  { name: 'HP Pavilion 15', popularity: 63, category: 'Laptop' },
+  { name: 'Acer Swift 5', popularity: 69, category: 'Laptop' },
+  { name: 'Acer Predator Helios', popularity: 78, category: 'Laptop' },
+  { name: 'Microsoft Surface Laptop 5', popularity: 74, category: 'Laptop' },
+  { name: 'Razer Blade 14', popularity: 83, category: 'Laptop' },
+
+  // Celulares
+  { name: 'iPhone 15 Pro Max', popularity: 98, category: 'Celular' },
+  { name: 'iPhone 15 Pro', popularity: 95, category: 'Celular' },
+  { name: 'iPhone 15', popularity: 92, category: 'Celular' },
+  { name: 'iPhone 14', popularity: 84, category: 'Celular' },
+  { name: 'iPhone SE', popularity: 66, category: 'Celular' },
+  { name: 'Samsung Galaxy S24 Ultra', popularity: 96, category: 'Celular' },
+  { name: 'Samsung Galaxy S24', popularity: 90, category: 'Celular' },
+  { name: 'Samsung Galaxy Z Fold 5', popularity: 81, category: 'Celular' },
+  { name: 'Samsung Galaxy A54', popularity: 75, category: 'Celular' },
+  { name: 'Google Pixel 9 Pro', popularity: 87, category: 'Celular' },
+  { name: 'Google Pixel 8a', popularity: 76, category: 'Celular' },
+  { name: 'Xiaomi 14 Ultra', popularity: 82, category: 'Celular' },
+  { name: 'Xiaomi Redmi Note 13', popularity: 72, category: 'Celular' },
+  { name: 'Xiaomi Poco X6', popularity: 68, category: 'Celular' },
+  { name: 'OnePlus 12', popularity: 79, category: 'Celular' },
+  { name: 'Motorola Edge 50', popularity: 65, category: 'Celular' },
+  { name: 'Motorola Moto G84', popularity: 57, category: 'Celular' },
+  { name: 'Huawei P60 Pro', popularity: 70, category: 'Celular' },
+];
