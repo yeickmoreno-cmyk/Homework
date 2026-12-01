@@ -1,0 +1,91 @@
+<main class="shell">
+  <header class="top">
+    <form class="search" role="search" (submit)="onSubmit($event)">
+      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.25" />
+        <path d="m12.5 12.5 4 4" />
+      </svg>
+      <input
+        #field
+        type="search"
+        name="q"
+        placeholder="Buscar GIFs"
+        autocomplete="off"
+        autofocus
+        aria-label="Buscar GIFs"
+        [value]="query()"
+        (input)="onInput(field.value)"
+      />
+      @if (query()) {
+        <button type="button" class="clear" aria-label="Borrar búsqueda" (click)="clear(field)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" /></svg>
+        </button>
+      }
+    </form>
+
+    @if (searched() && !error()) {
+      <p class="meta" aria-live="polite">
+        {{ total() | number }} resultados para “{{ searched() }}”
+      </p>
+    }
+  </header>
+
+  @if (error()) {
+    <section class="state" role="alert">
+      <h2>No pudimos cargar los GIFs</h2>
+      <p>{{ error() }}</p>
+      <button class="pill" type="button" (click)="search()">Reintentar</button>
+    </section>
+  } @else if (!searched() && !loading()) {
+    <section class="state">
+      <h2>Encuentra el GIF perfecto</h2>
+      <p>Escribe una palabra arriba, por ejemplo “smile”.</p>
+    </section>
+  } @else if (isEmpty()) {
+    <section class="state">
+      <h2>Sin resultados</h2>
+      <p>No encontramos GIFs para “{{ searched() }}”. Prueba con otra palabra.</p>
+    </section>
+  }
+
+  @if (loading() && gifs().length === 0) {
+    <div class="grid" aria-hidden="true">
+      @for (h of [150, 210, 180, 240, 160, 200, 190, 230]; track $index) {
+        <div class="skeleton" [style.height.px]="h"></div>
+      }
+    </div>
+  }
+
+  @if (gifs().length) {
+    <div class="grid" [class.dim]="loading()">
+      @for (gif of gifs(); track gif.id) {
+        <button
+          type="button"
+          class="card"
+          [style.aspect-ratio]="gif.width + ' / ' + gif.height"
+          [attr.aria-label]="'Copiar enlace de ' + gif.title"
+          (click)="copy(gif)"
+        >
+          <img
+            [src]="gif.src"
+            [alt]="gif.title"
+            [width]="gif.width"
+            [height]="gif.height"
+            loading="lazy"
+            (load)="$any($event.target).classList.add('ready')"
+          />
+        </button>
+      }
+    </div>
+
+    @if (hasMore()) {
+      <div class="more">
+        <button class="pill" type="button" [disabled]="loading()" (click)="loadMore()">
+          {{ loading() ? 'Cargando…' : 'Ver más' }}
+        </button>
+      </div>
+    }
+  }
+</main>
+
+<div class="toast" [class.show]="toast()" role="status" aria-live="polite">{{ toast() }}</div>
